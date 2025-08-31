@@ -37,9 +37,35 @@
     <div id="madras"><strong>Madras:</strong> __</div>
     <div id="la-pine"><strong>La Pine:</strong> __</div>
     <div id="sunriver"><strong>Sunriver:</strong> __</div>
+    <p id="aqi"></p>
     <br>
     <p><strong>WX:</strong> For weather anytime [including live local radar &amp; an extended forecast] go to my Central Oregon dot com…and make us your homepage today.</p>
     <script>
+      var aqiKey = "1F8402F6-8749-46B1-947E-464A6163C6D9";
+      Lat = 44.059221;
+      Long = -121.25976;
+      function aqiSet(aqiData){
+            console.log(aqiData)
+            var thisAQI = aqiData.AQI;
+            //var thisAQI = parseInt(thisAQI);
+            var thisAQIStr = aqiData.Category.Name
+            var thisAQICategory = aqiData.Category.Number
+            document.getElementById("aqi").innerHTML = "US AQI: "+ thisAQIStr + " (" + thisAQI+")";
+            if(thisAQICategory === 1){
+                document.getElementById("aqi").style.color = "#00e400"
+            } else if(thisAQICategory === 2){
+                document.getElementById("aqi").style.color = "#ffff00"
+            } else if(thisAQICategory === 3){
+                document.getElementById("aqi").style.color = "#ff7e00"
+            } else if(thisAQICategory === 4){
+                document.getElementById("aqi").style.color = "#ff0000"
+            } else if(thisAQICategory === 5){
+                document.getElementById("aqi").style.color = "#8f3f97"
+            } else if(thisAQICategory === 6){
+                document.getElementById("aqi").style.color = "#7e0023"
+            }
+            
+        }
       function weatherAlert(alertInfo){
         if(alertInfo.features.length > 0){
           document.getElementById("alert").innerHTML = "<strong>ACTIVE WX ALERT:</strong><em>"+alertInfo.features[0].properties.headline+"</em><br><br>"
@@ -163,6 +189,17 @@
         .then(function(data) {
           weatherAlert(data)
         })
+        fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
+            .then(function(resp) {
+                resp.json()
+                .then(function(j) { 
+                  //console.log(j); 
+                    aqiSet(j[0]);
+                })
+                .catch(function(e){
+                  console.log(e);
+                });
+            })
       }
       window.onload = function(){
         getData();
