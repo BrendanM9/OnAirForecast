@@ -157,7 +157,8 @@
         document.getElementById("threeDay2").innerHTML = "<strong>"+data.properties.periods[5].name +"</strong>: "+ data.properties.periods[5].detailedForecast
       }
       function getData(){
-        fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
+        if(locationFromUrl == "bend"){
+          fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
             displayData(data);
@@ -165,7 +166,6 @@
         .catch(function(){
           
         });
-        if(locationFromUrl == "bend"){
           fetch("https://api.weather.gov/stations/KBDN/observations")
           .then(function(resp) {return resp.json()})
           .then (function(data) {
@@ -211,6 +211,19 @@
           .then(function(resp) {return resp.json()})
           .then (function(data) {
             portlandWeather(data)
+          })
+          fetch("https://api.weather.gov/gridpoints/PQR/113,104/forecast?units=us")
+        .then(function(resp) {return resp.json()})
+        .then (function(data) {
+            displayData(data);
+        })
+        .catch(function(){
+          
+        });
+          fetch('https://api.weather.gov/alerts/active?point=45.523064%2C-122.676483')
+          .then(function(resp) {return resp.json() })
+          .then(function(data) {
+            weatherAlert(data)
           })
         }
         /*fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
