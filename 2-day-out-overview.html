@@ -43,7 +43,7 @@
       function getData(){
         if(locationFromUrl == "bend"){
           document.title = document.title + " (Bend)";
-          document.getElementById("titleCard").innerHTML = "Tomorrow's WX Report (Bend, Oregon)"
+          document.getElementById("titleCard").innerHTML = "Day After Tomorrow's WX Report (Bend, Oregon)"
         fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
@@ -59,7 +59,7 @@
         })
         } else {
           document.title = document.title + " (Portland)";
-          document.getElementById("titleCard").innerHTML = "Tomorrow's WX Report (Portland, Oregon)"
+          document.getElementById("titleCard").innerHTML = "Day After Tomorrow's WX Report (Portland, Oregon)"
           fetch("https://api.weather.gov/gridpoints/PQR/113,104/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
