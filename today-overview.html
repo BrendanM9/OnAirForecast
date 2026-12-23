@@ -19,7 +19,7 @@
   </script>
   <body>
     <a href="index.html">Return Home</a>
-    <h3>Today's WX Report</h3>
+    <h3 id="titleCard">Today's WX Report</h3>
     <div id="alert"></div>
     <div id="alert1"></div>
     <div id="today"></div>
@@ -158,7 +158,8 @@
       }
       function getData(){
         if(locationFromUrl == "bend"){
-          document.title = document.title + "(Bend)";
+          document.title = document.title + " (Bend)";
+          document.getElementById("titleCard").innerHTML = "Today's WX Report (Bend, Oregon)"
           fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
@@ -208,7 +209,7 @@
             weatherAlert(data)
           })
         } else {
-          document.title = document.title + "(Portland)";
+          document.title = document.title + " (Portland)";
           fetch("https://api.weather.gov/stations/KPDX/observations")
           .then(function(resp) {return resp.json()})
           .then (function(data) {
@@ -227,6 +228,7 @@
           .then(function(data) {
             weatherAlert(data)
           })
+          document.getElementById("titleCard").innerHTML = "Today's WX Report (Portland, Oregon)"
         }
         /*fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
             .then(function(resp) {
