@@ -75,6 +75,13 @@
         }
       const url = window.location.href;
       var locationFromUrl = url.split("=")[1]
+      if(locationFromUrl == "bend"){
+        document.title = document.title + " (Bend)";
+          document.getElementById("titleCard").innerHTML = "Today's WX Report (Bend, Oregon)"
+      } else {
+        document.getElementById("titleCard").innerHTML = "Today's WX Report (Portland, Oregon)"
+        document.title = document.title + " (Portland)";
+      }
       console.log(locationFromUrl)
       function weatherAlert(alertInfo){
         if(alertInfo.features.length > 0){
@@ -158,8 +165,6 @@
       }
       function getData(){
         if(locationFromUrl == "bend"){
-          document.title = document.title + " (Bend)";
-          document.getElementById("titleCard").innerHTML = "Today's WX Report (Bend, Oregon)"
           fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
@@ -209,7 +214,7 @@
             weatherAlert(data)
           })
         } else {
-          document.title = document.title + " (Portland)";
+          
           fetch("https://api.weather.gov/stations/KPDX/observations")
           .then(function(resp) {return resp.json()})
           .then (function(data) {
@@ -228,7 +233,7 @@
           .then(function(data) {
             weatherAlert(data)
           })
-          document.getElementById("titleCard").innerHTML = "Today's WX Report (Portland, Oregon)"
+          
         }
         /*fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
             .then(function(resp) {
