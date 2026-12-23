@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <title>Day After Tomorrow's WX Report</title>
+    <link rel="icon" type="image/x-icon" href="OnAirForecast.png" id="favicon">
   </head>
   <style>
     div {
@@ -23,6 +24,8 @@
     <br>
     <p><strong>WX:</strong> For weather anytime [including live local radar &amp; an extended forecast] go to my Central Oregon dot com…and make us your homepage today.</p>
     <script>
+      const url = window.location.href;
+      var locationFromUrl = url.split("=")[1]
       function weatherAlert(alertInfo){
         if(alertInfo.features.length > 0){
           document.getElementById("alert").innerHTML = "<strong>ACTIVE WX ALERT:</strong><em>"+alertInfo.features[0].properties.headline+"</em><br><br>"
@@ -38,6 +41,9 @@
         document.getElementById("threeDay2").innerHTML = "<strong>"+data.properties.periods[9].name +"</strong>: "+ data.properties.periods[9].detailedForecast
       }
       function getData(){
+        if(locationFromUrl == "bend"){
+          document.title = document.title + " (Bend)";
+          document.getElementById("titleCard").innerHTML = "Tomorrow's WX Report (Bend, Oregon)"
         fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
@@ -51,6 +57,23 @@
         .then(function(data) {
           weatherAlert(data)
         })
+        } else {
+          document.title = document.title + " (Portland)";
+          document.getElementById("titleCard").innerHTML = "Tomorrow's WX Report (Portland, Oregon)"
+          fetch("https://api.weather.gov/gridpoints/PQR/113,104/forecast?units=us")
+        .then(function(resp) {return resp.json()})
+        .then (function(data) {
+            displayData(data);
+        })
+        .catch(function(){
+          
+        });
+        fetch('https://api.weather.gov/alerts/active?point=45.523064%2C-122.676483')
+        .then(function(resp) {return resp.json() })
+        .then(function(data) {
+          weatherAlert(data)
+        })
+        }
       }
       window.onload = function(){
         getData();
