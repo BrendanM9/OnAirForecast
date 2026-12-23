@@ -73,7 +73,7 @@
             
         }
       const url = window.location.href;
-      var locationFromUrl = url.split("=")
+      var locationFromUrl = url.split("=")[1]
       console.log(locationFromUrl)
       function weatherAlert(alertInfo){
         if(alertInfo.features.length > 0){
@@ -158,47 +158,50 @@
         .catch(function(){
           
         });
-        fetch("https://api.weather.gov/stations/KBDN/observations")
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          bendWeather(data)
-        })
-        fetch("https://api.weather.gov/stations/K6K5/observations")
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          sistersWeather(data)
-        })
-        fetch("https://api.weather.gov/stations/KRDM/observations")
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          redmondWeather(data)
-        })
-        fetch("https://api.weather.gov/stations/KS39/observations")
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          prinevilleWeather(data)
-        })
-        fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORMADRA63&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          madrasWeather(data)
-        })
-        fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORLAPIN72&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          laPineWeather(data)
-        })
-        fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORBEND307&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
-        .then(function(resp) {return resp.json()})
-        .then (function(data) {
-          sunriverWeather(data)
-        })
-        fetch('https://api.weather.gov/alerts/active?point=44.059221%2C-121.25976')
-        .then(function(resp) {return resp.json() })
-        .then(function(data) {
-          weatherAlert(data)
-        })
-        fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
+        if(locationFromUrl == "bend"){
+          fetch("https://api.weather.gov/stations/KBDN/observations")
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            bendWeather(data)
+          })
+          fetch("https://api.weather.gov/stations/K6K5/observations")
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            sistersWeather(data)
+          })
+          fetch("https://api.weather.gov/stations/KRDM/observations")
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            redmondWeather(data)
+          })
+          fetch("https://api.weather.gov/stations/KS39/observations")
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            prinevilleWeather(data)
+          })
+          fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORMADRA63&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            madrasWeather(data)
+          })
+          fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORLAPIN72&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            laPineWeather(data)
+          })
+          fetch('https://api.weather.com/v2/pws/observations/current?stationId=KORBEND307&format=json&units=e&apiKey=be3a60645b954897ba60645b95f89776')
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            sunriverWeather(data)
+          })
+          fetch('https://api.weather.gov/alerts/active?point=44.059221%2C-121.25976')
+          .then(function(resp) {return resp.json() })
+          .then(function(data) {
+            weatherAlert(data)
+          })
+        } else {
+        }
+        /*fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
             .then(function(resp) {
                 resp.json()
                 .then(function(j) { 
@@ -208,7 +211,7 @@
                 .catch(function(e){
                   console.log(e);
                 });
-            })
+            })*/
       }
       window.onload = function(){
         getData();
