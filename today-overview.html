@@ -158,6 +158,7 @@
       }
       function getData(){
         if(locationFromUrl == "bend"){
+          document.title = document.title + "(Bend)";
           fetch("https://api.weather.gov/gridpoints/PDT/37,41/forecast?units=us")
         .then(function(resp) {return resp.json()})
         .then (function(data) {
@@ -207,6 +208,7 @@
             weatherAlert(data)
           })
         } else {
+          document.title = document.title + "(Portland)";
           fetch("https://api.weather.gov/stations/KPDX/observations")
           .then(function(resp) {return resp.json()})
           .then (function(data) {
