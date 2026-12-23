@@ -72,6 +72,9 @@
             }
             
         }
+      const url = window.location.href;
+      var locationFromUrl = url.substring("=")
+      console.log(locationFromUrl)
       function weatherAlert(alertInfo){
         if(alertInfo.features.length > 0){
           document.getElementById("alert").innerHTML = "<strong>ACTIVE WX ALERT:</strong><em>"+alertInfo.features[0].properties.headline+"</em><br><br>"
