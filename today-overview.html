@@ -30,13 +30,14 @@
     <div id="threeDay2"></div>
     <br>
     <h3>Current Conditions</h3>
-    <div id="bend"><strong>Bend:</strong> __</div>
-    <div id="sisters"><strong>Sisters:</strong> __</div>
-    <div id="redmond"><strong>Redmond:</strong> __</div>
-    <div id="prineville"><strong>Prineville:</strong> __</div>
-    <div id="madras"><strong>Madras:</strong> __</div>
-    <div id="la-pine"><strong>La Pine:</strong> __</div>
-    <div id="sunriver"><strong>Sunriver:</strong> __</div>
+    <div id="bend"></div>
+    <div id="sisters"></div>
+    <div id="redmond"></div>
+    <div id="prineville"></div>
+    <div id="madras"></div>
+    <div id="la-pine"></div>
+    <div id="sunriver"></div>
+    <div id="portland"></div>
     <p id="aqi"></p>
     <br>
     <p><strong>WX:</strong> For weather anytime [including live local radar &amp; an extended forecast] go to my Central Oregon dot com…and make us your homepage today.</p>
@@ -121,6 +122,12 @@
         prinevilleTempFahrenheit = prinevilleTempFahrenheit + 32
         document.getElementById("prineville").innerHTML = "<strong>Prineville: </strong>"+ parseInt(prinevilleTempFahrenheit)
       }
+      function portlandWeather(WX){
+        var portlandTempCelsius = WX.features[0].properties.temperature.value
+        var portlandTempFahrenheit = parseFloat(portlandTempCelsius) * 1.8;
+        portlandTempFahrenheit = portlandTempFahrenheit + 32
+        document.getElementById("portland").innerHTML = "<strong>Portland: </strong>"+ parseInt(portlandTempFahrenheit)
+      }
       function madrasWeather(WX){
         //var madrasTempCelsius = WX.observations[0].imperial.temp
         var madrasTempFahrenheit = WX.observations[0].imperial.temp
@@ -200,6 +207,11 @@
             weatherAlert(data)
           })
         } else {
+          fetch("https://api.weather.gov/stations/KPDX/observations")
+          .then(function(resp) {return resp.json()})
+          .then (function(data) {
+            portlandWeather(data)
+          })
         }
         /*fetch('https://www.airnowapi.org/aq/observation/latLong/current/?format=application/json&latitude='+Lat+'&longitude='+Long+'&distance=25&API_KEY='+aqiKey)
             .then(function(resp) {
